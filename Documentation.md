@@ -58,19 +58,27 @@ be provided by AltaPay.
 -   Search for "AltaPay Payment Gateway"
 
 -   Download extension from Marketplace and place inside your project
-    > `root/app/code`
+
+     `root/app/code`
+
 -   In Magento root directory run the following commands using the command line
-    > `php bin/magento setup:upgrade`
-    > `php bin/magento setup:static-content:deploy`
+
+     `php bin/magento setup:upgrade`
+
+     `php bin/magento setup:static-content:deploy`
+
 ## Install via composer (Recommended)
 
 -   In Magento root directory run the following commands using the
     command line
 
-    > `composer requires altapay/magento2-community`  
-    > `php bin/magento setup:upgrade` 
-    > `php bin/magento setup:di:compile` 
-    > `php bin/magento setup:static-content:deploy`
+     `composer requires altapay/magento2-community`  
+
+     `php bin/magento setup:upgrade` 
+
+     `php bin/magento setup:di:compile` 
+
+     `php bin/magento setup:static-content:deploy`
 >
 > _Note: If asked for authentication, use your Public Key as the
 > username, and the Private Key as the password. This information can be
