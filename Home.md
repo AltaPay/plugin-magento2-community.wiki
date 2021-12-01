@@ -26,6 +26,8 @@ We highly recommend gathering all the below information, before starting the ins
 
 [Supported versions](#supported-versions)
 
+[Troubleshooting](#troubleshooting)
+
 # Prerequisites
 
 Before configuring the plugin, you need the below information. These can
@@ -143,7 +145,7 @@ Methods
 ![gateway_terminal_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/gateway_terminal_configuration.png)
 
 
-## Supported versions
+# Supported versions
 
 | 7.4.0         | Magento 2.4 |
 |---------------|-------------|
@@ -154,7 +156,7 @@ here._
 <https://packagist.org/packages/altapay/magento2-payment>
 
 
-## FAQs
+# Troubleshooting
 
 **PHP Warning: Input variables exceeded 1000. To increase the limit change max_input_vars in php.ini.**
 
