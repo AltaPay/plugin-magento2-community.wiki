@@ -118,12 +118,19 @@ payment methods and configuring payments.
 >
 > Once the API details are validated the terminals will be appeared in
 > the terminal's dropdown in each terminal.
+
 ## Configure order status
 
 Navigate to: Admin \> Stores \> Configuration \> Sales (Tab) \> Payment
 Methods
 
 ![order_status_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/order_status_configuration.png)
+
+## Synchronize terminals
+
+To synchronize the terminals with the gateway, click on the **Synchronize Terminals** button. This will fetch the latest terminals from the gateway and will automatically configure based on the store country.
+
+![terminal_sync](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/terminal_sync.jpg)
 
 ## Configure terminals
 
@@ -168,3 +175,21 @@ For orders that contain too many products, this PHP warning may be issued. You w
 
 **Parameters: description/unitPrice/quantity are required for each orderline, but was not set for line: xxxx**
 > The same problem as above. The request is being truncated because the number of variables are exceeding the max_input_vars limit.
+
+## Providing error logs to support team
+
+You can find the logs from the below path:
+
+**Debug logs:** ```<install_directory>/var/log/debug.log```
+
+**Exception logs:** ```<install_directory>/var/log/exception.log```
+
+**AltaPay plugin logs:** ```<install_directory>/var/log/altapay.log```
+
+**Web server error logs**
+
+**For Apache server** You can find it on **/var/log/apache2/error.log**
+
+**For Nginx** it would be **/var/log/nginx/error.log**
+
+**_Note: Your path may vary from the mentioned above._**
