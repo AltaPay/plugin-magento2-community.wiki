@@ -20,6 +20,8 @@ We highly recommend gathering all the below information, before starting the ins
 
 [Configuration](#configuration)
 
+[Configure cron scheduler](#configure-cron-scheduler)
+
 [Configure order status](#configure-order-status)
 
 [Configure terminals](#configure-terminals)
@@ -112,7 +114,7 @@ payment methods and configuring payments.
 
 ![gateway_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/gateway_configuration.jpg)
 
-4.  Click: 'Save Config' button
+4.  Click: the 'Save Config' button
 
 > If everything is correct, you should see the messages 'Connection
 > successful' and 'Authentication successful' in the 'Test connection'
@@ -120,6 +122,17 @@ payment methods and configuring payments.
 >
 > Once the API details are validated the terminals will be appeared in
 > the terminal's dropdown in each terminal.
+
+## Configure cron scheduler
+
+1. Navigate to: Admin > Stores > Configuration > Sales (Tab) > Payment Methods
+2. To enable "Cancel orders with pending payments", choose Yes  
+3. Select the frequency for a scheduler
+4. Set a start time when the scheduler should run
+
+To update all the orders without a scheduler you can click on the "Change status now".
+
+![configure-cron-scheduler](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/cron_schedule.png)
 
 ## Configure order status
 
