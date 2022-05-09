@@ -162,7 +162,9 @@ To synchronize the terminals with the gateway, click on the **Synchronize Termin
     capture', 'Terminal Logo', 'Enable Customer Token Control', 'AVS','
     AVS accepted codes'.
 
-6.  Save changes by clicking 'Save Config'
+6.  If Apple Pay terminal is selected from the Terminal dropdown, make sure to enable isapplepay option.
+
+7.  Save changes by clicking 'Save Config'
 
 ![gateway_terminal_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/gateway_terminal_configuration.png)
 
