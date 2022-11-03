@@ -26,6 +26,8 @@ We highly recommend gathering all the below information, before starting the ins
 
 [Configure terminals](#configure-terminals)
 
+[Save credit cards](#save-credit-cards)
+
 [Pay by link](#pay-by-link)
 
 [Reconcile Orders](#reconcile-orders)
@@ -172,6 +174,23 @@ To synchronize the terminals with the gateway, click on the **Synchronize Termin
 ![gateway_terminal_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/gateway_terminal_configuration.jpg)
 
 _**Note:** Remember to follow Magento's [Cache Management](https://docs.magento.com/user-guide/system/cache-management.html) guidelines to clear the site cache when updating the configurations._
+
+## Save credit cards
+
+1. To enable the save credit cards option for customers follow the below steps
+    * Navigate to Admin \> Stores \> Configuration \> Sales \> Payment Methods > AltaPay
+    * Choose Terminal
+    * "Enable Customer Token Control" to Yes 
+
+    ![save_card_config](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/save_card_config.png)
+
+2. A new field will be appeared on the checkout page for saving the credit card for later use
+
+    ![choose_saved_card](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/choose_saved_card.png)
+
+3. Customer can manage the `Saved Credit Cards` from the customer dashboard
+
+    ![saved_card_list](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/saved_card_list.png)
 
 ## Pay by link
 
