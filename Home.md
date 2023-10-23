@@ -4,7 +4,7 @@ AltaPay, headquartered in Denmark, is an internationally focused fintech company
 
 AltaPay’s platform automizes, simplifies, and protects the transaction flow for shop owners and global retail and e-commerce companies, supporting and integrating smoothly into the major ERP systems. AltaPay performs as a Payment Service Provider operating under The Payment Card Industry Data Security Standard (PCI DSS).
 
-# Magento2 Payment plugin installation guide
+## Magento2 Payment plugin installation guide
 
 
 Installing this plugin will enable your website to handle card transactions through AltaPay's gateway.
@@ -26,6 +26,8 @@ We highly recommend gathering all the below information, before starting the ins
 
 [Configure order status](#configure-order-status)
 
+[Payment page layout](#payment-page-layout)
+
 [Checkout form styling](#checkout-form-styling)
 
 [Configure fraud detection](#configure-fraud-detection)
@@ -44,7 +46,7 @@ We highly recommend gathering all the below information, before starting the ins
 
 [Troubleshooting](#troubleshooting)
 
-# Prerequisites
+## Prerequisites
 
 Before configuring the plugin, you need the below information. These can
 be provided by AltaPay.
@@ -67,9 +69,9 @@ be provided by AltaPay.
 4.  Your private and public keys must be located at 'repo.magento.com'
     when installing the AltaPay module.
 
-# Installation
+## Installation
 
-## Install from zip file
+### Install from zip file
 
 -   Search for "AltaPay Payment Gateway"
 
@@ -83,7 +85,7 @@ be provided by AltaPay.
 
      `php bin/magento setup:static-content:deploy`
 
-## Install via composer (Recommended)
+### Install via composer (Recommended)
 
 -   In Magento root directory run the following commands using the
     command line
@@ -95,12 +97,12 @@ be provided by AltaPay.
      `php bin/magento setup:di:compile` 
 
      `php bin/magento setup:static-content:deploy`
->
-> _Note: If asked for authentication, use your Public Key as the
-> username, and the Private Key as the password. This information can be
-> found in the Secure Keys section of your Magento account:_
+    >
+    > _Note: If asked for authentication, use your Public Key as the
+    > username, and the Private Key as the password. This information can be
+    > found in the Secure Keys section of your Magento account:_
 
-![marketplace_account](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/marketplace_account.png)
+    ![marketplace_account](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/marketplace_account.png)
 
 ## Additional Steps
 
@@ -113,7 +115,7 @@ command
 -   Enable the AltaPay module  
     `php bin/magento module:enable SDM_Altapay`
 
-# Configuration
+## Configuration
 
 You can configure the plugin to suit your needs, including adding
 payment methods and configuring payments.
@@ -124,9 +126,9 @@ payment methods and configuring payments.
 
 3.  Complete the 'API Login', 'API Password' and 'Production URL' fields with the gateway information for your environment (provided by AltaPay)
 
-![gateway_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/gateway_configuration.jpg)
+    ![gateway_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/gateway_configuration.jpg)
 
-4.  Click: the 'Save Config' button
+4.  Click: 'Save Config' button
 
 > If everything is correct, you should see the messages 'Connection
 > successful' and 'Authentication successful' in the 'Test connection'
@@ -142,19 +144,19 @@ payment methods and configuring payments.
 3. Select the frequency for a scheduler
 4. Set a start time when the scheduler should run
 
-To update all the orders without a scheduler you can click on the "Change status now".
+    To update all the orders without a scheduler you can click on the "Change status now".
 
-![configure-cron-scheduler](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/cron_schedule.png)
+    ![configure-cron-scheduler](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/cron_schedule.png)
 
 ## Charged currency setting
 
 You can select currency used for AltaPay payment processing from charged currency setting section.
 
-**Display currency:** The currency visible on the store view or display is used.
+* **Display currency:** The currency visible on the store view or display is used.
 
-**Global/Website currency:** The base currency is used.
+* **Global/Website currency:** The base currency is used.
 
-![charged-currency-setting](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/charged_currency_setting.png)
+    ![charged-currency-setting](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/charged_currency_setting.png)
 
 ## Configure order status
 
@@ -178,6 +180,19 @@ Choose one of the below options from `Checkout form style` dropdown to change th
     ![Checkout Style](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/checkout_style.jpg)
 
 - `Custom` This option can be selected to implement custom styling on the payment page. Selecting this option will remove all the styling from the payment page.
+
+## Payment page layout
+Choose one of the below options from `Payment page layout` dropdown to select the layout type for payment page.
+
+![Payment page layout configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/payment_page_styling.png)
+
+- `Default` This will use the styling from the checkout/theme.
+
+    ![checkout_style](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/checkout_style.jpg)
+
+- `Checkout Independent` This will show the payment page independent from the theme styling. This will provide a visually appealing appearance seamlessly, without conflicting with the theme styling.
+
+    ![custom_payment_page_layout](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/custom_payment_page_layout.png)
 
 ## Configure fraud detection
 
@@ -203,7 +218,7 @@ To synchronize the terminals with the gateway, click on the **Synchronize Termin
 
 4.  Select the terminal name in the drop-down list
 
-5.  Optional fields: 'Custom Message', 'Force language', 'Secret', 'Is Apple Pay?', 'Apple Pay Form Label', 'Auto
+5.  Optional fields: 'Custom Message', 'Force language', 'Secret',  'Is Apple Pay?', 'Apple Pay Form Label', 'Auto
     capture', 'Terminal Logo', 'Show both Logo and Title', 'Enable Customer Token Control', 'AVS', 'Enforce AVS', 'AVS accepted codes', 'Sort Order'.
 
 6.  If Apple Pay terminal is selected from the Terminal dropdown, make sure to enable isapplepay option.
@@ -222,7 +237,7 @@ _**Note:** Remember to follow Magento's [Cache Management](https://docs.magento.
     * "Enable Customer Token Control" to Yes 
     * Choose Unscheduled Type from the list.
 
-    ![save_card_config](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/save_card_config.png)
+        ![save_card_config](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/save_card_config.png)
 
 2. A new field will be appeared on the checkout page for saving the credit card for later use
 
@@ -233,45 +248,44 @@ _**Note:** Remember to follow Magento's [Cache Management](https://docs.magento.
     ![saved_card_list](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/saved_card_list.png)
 
 ## Pay by link
-
 By performing the below steps a customer receives a payment link on the provided email.
 
 1. Navigate to Admin \> Sales \> Order 
 
 2. Click on the "Create new order" button
 
-![create_an_order](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/create_an_order.png)
+    ![create_an_order](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/create_an_order.png)
 
 3. Select an existing customer or create a new user
 
-![add_customer](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/add_customer.png)
+    ![add_customer](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/add_customer.png)
 
 4. Click on the "Add Product" button and choose any product from the list
 
-![add_product](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/add_product.png)
+    ![add_product](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/add_product.png)
 
 5. Then click on the "Add the selected product(s) to order" button
 
-![product_list](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/product_list.png)
+    ![product_list](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/product_list.png)
 
 6. Add Billing and Shipping Address 
 
-![add_billing_address](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/add_billing_address.png)
+    ![add_billing_address](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/add_billing_address.png)
 
 7. Choose a payment method
 
-![select_payment_method](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/select_payment_method.png)
+    ![select_payment_method](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/select_payment_method.png)
 
 8. Click on the "Submit Order" button
 
 ![submit_order](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/submit_order.png)
 
-# Reconcile Orders
+## Reconcile Orders
 In order to reconcile payments on Magento please follow the steps below:
 1. Navigate to the Magento **Admin** page.
 2. Select **Sales** > **Orders** in the left hand pane.
 3. Select the order you want to view.
-4. Copy the Reconciliation Identifier from the **Payment & Shipping Method** section.
+4. Copy the Reconciliation Identifier from the **Reconciliation Details** section.
  
    ![magento_order_view](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/magento_order_view.png)
  
@@ -280,11 +294,12 @@ In order to reconcile payments on Magento please follow the steps below:
 7. Download the CSV file
 8. Or you can find the payment in the transaction list, open the reconciliation file from there and download a csv file
 9. Open the downloaded CSV file and match the **Reconciliation Identifier** with Magento's **Reconciliation Identifier**.
+
 **Sample AltaPay Gateway CSV:**
     
 ![funding_list_csv](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/funding_list_csv.png)
 
-# Supported versions
+## Supported versions
 
 | 7.4.0         | Magento 2.4 |
 |---------------|-------------|
@@ -294,7 +309,7 @@ _For Magneto 2.2 and below version please install the extension from
 here._  
 <https://packagist.org/packages/altapay/magento2-payment>
 
-# Styling
+## Styling
 
 - You can change/update the **Payment Form Page** by navigating to the below path:
 
@@ -303,6 +318,12 @@ here._
 - Use the below link to apply the **CSS** to the form page:
 
     <https://github.com/AltaPay/plugin-magento2-community/blob/main/view/frontend/web/css/ordersummary.css>
+
+    **Note** If you've selected the `Custom Layout` option for your `Payment page layout` you can modify **Payment Form Page** and **CSS** from below paths respectively.
+
+    **Payment Form Page Path** <https://github.com/AltaPay/plugin-magento2-community/blob/main/view/frontend/templates/external/ordersummary.phtml>
+
+    **CSS Path** <https://github.com/AltaPay/plugin-magento2-community/blob/main/view/frontend/web/css/external/style.css>
 
 - You can update the styling for the Checkout/Terminals page from below file
 
@@ -314,7 +335,7 @@ here._
 >
 >Please visit Magento's official documentation to know more about how to [Override a layout](https://devdocs.magento.com/guides/v2.4/frontend-dev-guide/layouts/layout-override.html).
 
-# Troubleshooting
+## Troubleshooting
 
 **PHP Warning: Input variables exceeded 1000. To increase the limit change max_input_vars in php.ini.**
 
