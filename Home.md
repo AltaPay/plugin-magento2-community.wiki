@@ -38,6 +38,8 @@ We highly recommend gathering all the below information, before starting the ins
 
 [Pay by link](#pay-by-link)
 
+[Reorder from the admin](#reorder-from-the-admin)
+
 [Reconcile Orders](#reconcile-orders)
 
 [Supported versions](#supported-versions)
