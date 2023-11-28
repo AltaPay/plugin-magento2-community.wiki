@@ -20,8 +20,6 @@ We highly recommend gathering all the below information, before starting the ins
 
 [Configuration](#configuration)
 
-[Configure cron scheduler](#configure-cron-scheduler)
-
 [Charged currency setting](#charged-currency-setting)
 
 [Configure order status](#configure-order-status)
@@ -37,6 +35,8 @@ We highly recommend gathering all the below information, before starting the ins
 [Save credit cards](#save-credit-cards)
 
 [Pay by link](#pay-by-link)
+
+[Auto-cancelling orders cron settings](#auto-cancelling-orders-cron-settings)
 
 [Reorder from the admin](#reorder-from-the-admin)
 
@@ -139,14 +139,16 @@ payment methods and configuring payments.
 > Once the API details are validated the terminals will be appeared in
 > the terminal's dropdown in each terminal.
 
-## Configure cron scheduler
+## Auto-cancelling orders cron settings
 
 1. Navigate to: Admin > Stores > Configuration > Sales (Tab) > Payment Methods
-2. To enable "Cancel orders with pending payments", choose Yes  
-3. Select the frequency for a scheduler
-4. Set a start time when the scheduler should run
+2. Scroll to AltaPay section
+3. Open "Auto-cancelling orders cron settings" section and choose "Yes" to enable the configuration
+4. Select the frequency for a scheduler
+5. Set a start time when the scheduler should run
+6. Cancellation timeframe runs from from the moment the order is generated.
 
-    To update all the orders without a scheduler you can click on the "Change status now".
+    **Note** Specify the time duration in hours; for instance, 2 days equals 48 hours with a default field setting of 24 hours.
 
     ![configure-cron-scheduler](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/cron_schedule.png)
 
@@ -227,25 +229,24 @@ To synchronize the terminals with the gateway, click on the **Synchronize Termin
 
 7.  Save changes by clicking 'Save Config'
 
-![gateway_terminal_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/gateway_terminal_configuration.jpg)
+	![gateway_terminal_configuration](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/gateway_terminal_configuration.jpg)
 
 _**Note:** Remember to follow Magento's [Cache Management](https://docs.magento.com/user-guide/system/cache-management.html) guidelines to clear the site cache when updating the configurations._
 
 ## Save credit cards
-
-1. To enable the save credit cards option for customers follow the below steps
+1. To enable save credit cards option for customers follow the bellow steps
     * Navigate to Admin \> Stores \> Configuration \> Sales \> Payment Methods > AltaPay
     * Choose Terminal
-    * "Enable Customer Token Control" to Yes 
+    * "Enable Customer Token Control" to Yes
     * Choose Unscheduled Type from the list.
 
         ![save_card_config](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/save_card_config.png)
 
-2. A new field will be appeared on the checkout page for saving the credit card for later use
+2. A new field will be appeared on checkout page for saving the credit card for later use
 
     ![choose_saved_card](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/choose_saved_card.png)
 
-3. Customer can manage the `Saved Credit Cards` from the customer dashboard
+3. Customer can manage the `Saved Credit Cards` from customer dashboard
 
     ![saved_card_list](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/saved_card_list.png)
 
@@ -280,7 +281,7 @@ By performing the below steps a customer receives a payment link on the provided
 
 8. Click on the "Submit Order" button
 
-![submit_order](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/submit_order.png)
+    ![submit_order](https://github.com/AltaPay/plugin-magento2-community/blob/main/docs/submit_order.png)
 
 ## Reorder from the admin
 To place an order through the admin, please follow the steps below:
@@ -297,6 +298,7 @@ To place an order through the admin, please follow the steps below:
 
 ## Reconcile Orders
 In order to reconcile payments on Magento please follow the steps below:
+
 1. Navigate to the Magento **Admin** page.
 2. Select **Sales** > **Orders** in the left hand pane.
 3. Select the order you want to view.
@@ -352,23 +354,30 @@ here._
 
 ## Troubleshooting
 
-**PHP Warning: Input variables exceeded 1000. To increase the limit change max_input_vars in php.ini.**
+* **Callbacks 403 error**
 
-For orders that contain too many products, this PHP warning may be issued. You will need to:
+    - If you are getting 403 forbidden error in "Magento Commerce Cloud". It can be caused by **Fastly**, which blocks our callbacks. In this case, please contact **Fastly** support.
+    - Make sure AltaPay's outgoing IPs are whitelisted. You can find the details for callback settings [here](https://documentation.altapay.com/Content/Ecom/Payment%20Pages/Payment%20Page%20Form%20Setup.htm).
 
-- Open your php.ini file
-- Edit the max_input_vars variable. This specifies the maximum number of variables that can be sent in a request. The default is 1000. Increase it to, say, 3000.
-- Restart your server.
+* **PHP Warning: Input variables exceeded 1000. To increase the limit change max_input_vars in php.ini.**
 
-**Parameters: description/unitPrice/quantity are required for each orderline, but was not set for line: xxxx**
-> The same problem as above. The request is being truncated because the number of variables are exceeding the max_input_vars limit.
+    For orders that contain too many products, this PHP warning may be issued. You will need to:
+
+    - Open your php.ini file
+    - Edit the max_input_vars variable. This specifies the maximum number of variables that can be sent in a request. The default is 1000. Increase it to, say, 3000.
+    - Restart your server.
+
+* **Parameters: description/unitPrice/quantity are required for each orderline, but was not set for line: xxxx**
+    
+    The same problem as above. The request is being truncated because the number of variables are exceeding the max_input_vars limit.
+
 
 ## Providing error logs to support team
 
 You can find the logs from the below path:
 
 **Debug logs:** ```<install_directory>/var/log/debug.log```
-
+    
 **Exception logs:** ```<install_directory>/var/log/exception.log```
 
 **AltaPay plugin logs:** ```<install_directory>/var/log/altapay.log```
